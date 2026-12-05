@@ -17,7 +17,6 @@ SETTINGS = dict(help_option_names=["-h", "--help"])
 @click.option("--all-touched/--no-all-touched", default=False)
 @click.option("--band", type=int, default=1)
 @click.option("--categorical/--no-categorical", default=False)
-@click.option("--indent", type=int, default=None)
 @click.option("--info/--no-info", default=False)
 @click.option("--nodata", type=int, default=None)
 @click.option("--prefix", type=str, default="_")
@@ -30,7 +29,6 @@ def zonalstats(
     all_touched,
     band,
     categorical,
-    indent,
     info,
     nodata,
     prefix,
@@ -91,13 +89,12 @@ def zonalstats(
 @click.option("--raster", "-r", required=True)
 @click.option("--band", type=int, default=1)
 @click.option("--nodata", type=int, default=None)
-@click.option("--indent", type=int, default=None)
 @click.option("--interpolate", type=str, default="bilinear")
 @click.option("--property-name", type=str, default="value")
 @click.option("--sequence/--no-sequence", type=bool, default=False)
 @cligj.use_rs_opt
 def pointquery(
-    features, raster, band, indent, nodata, interpolate, property_name, sequence, use_rs
+    features, raster, band, nodata, interpolate, property_name, sequence, use_rs
 ):
     """
     Queries the raster values at the points of the input GeoJSON Features.
@@ -105,7 +102,7 @@ def pointquery(
     Feature Collection.
 
     If the Features are Points, the point geometry is used.
-    For other Feauture types, all of the vertices of the geometry will be queried.
+    For other Feature types, all of the vertices of the geometry will be queried.
     For example, you can provide a linestring and get the profile along the line
     if the vertices are spaced properly.
 

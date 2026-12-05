@@ -336,7 +336,9 @@ def gen_zonal_stats(
 
 
     with Raster(raster, affine, nodata, band) as rast:
-        features_iter = read_features(vectors, layer, engine=engine, chunk_size=chunk_size)
+        features_iter = read_features(
+            vectors, layer, engine=engine, chunk_size=chunk_size
+        )
         for _, feat in enumerate(features_iter):
             geom = feat["geometry"]
             if not isinstance(geom, Geometry):
@@ -436,8 +438,8 @@ def gen_zonal_stats(
                         except AttributeError:
                             pixel_count = dict(
                                 zip(
-                                    [np.asscalar(k) for k in keys],
-                                    [np.asscalar(c) for c in counts],
+                                    [k.items() for k in keys],
+                                    [c.items() for c in counts],
                                 )
                             )
 
@@ -513,13 +515,15 @@ def gen_zonal_stats(
                 if 'nodata' in stats or 'nan' in stats:
                     featmasked = np.ma.MaskedArray(fsrc.array, mask=(~rv_array))
                     if 'nodata' in stats:
-                        nodata_match = (featmasked == fsrc.nodata)
-                        if nodata_match.count() == 0:
-                            sub_feature_stats['nodata'] = 0
-                        else:
-                            sub_feature_stats['nodata'] = float(nodata_match.sum())
+                        sub_feature_stats['nodata'] = float(
+                            np.ma.filled((featmasked == fsrc.nodata).sum(), 0)
+                        )
                     if 'nan' in stats:
-                        sub_feature_stats['nan'] = float(np.isnan(featmasked).sum()) if has_nan else 0
+                        sub_feature_stats['nan'] = (
+                            float(np.ma.filled(np.isnan(featmasked).sum(), 0))
+                            if has_nan
+                            else 0
+                        )
 
                 if add_stats is not None:
                     for stat_name, stat_func in add_stats.items():

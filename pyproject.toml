@@ -17,24 +17,22 @@ keywords = [
   "zonal statistics",
 ]
 dynamic = ["version"]
-license = { text = "BSD-3-Clause" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: BSD License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Utilities",
   "Topic :: Scientific/Engineering :: GIS",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
   "affine",
   "click >7.1, !=8.2.1",
@@ -49,6 +47,8 @@ dependencies = [
 [project.optional-dependencies]
 progress = ["tqdm"]
 fiona = ["fiona; python_version < '3.14'"]
+
+[dependency-groups]
 docs = ["numpydoc", "sphinx", "sphinx-rtd-theme"]
 test = [
   "coverage",
@@ -58,7 +58,12 @@ test = [
   "pytest-cov >=2.2.0",
   "simplejson",
 ]
-dev = ["rasterstats[test,fiona]", "ruff", "twine"]
+dev = [
+  "ruff",
+  "twine",
+  "fiona; python_version < '3.14'",
+  {include-group = "test"},
+]
 
 [project.entry-points."rasterio.rio_plugins"]
 zonalstats = "rasterstats.cli:zonalstats"
@@ -68,19 +73,20 @@ pointquery = "rasterstats.cli:pointquery"
 Documentation = "https://pythonhosted.org/rasterstats/"
 "Source Code" = "https://github.com/perrygeo/python-rasterstats"
 
+[tool.codespell]
+skip = "./docs/_build"
+ignore-regex = "[A-Za-z0-9+/\\\\]{100,}"
+
 [tool.hatch.build.targets.sdist]
 only-include = ["src", "tests"]
+
+[tool.hatch.version]
+path = "src/rasterstats/_version.py"
 
 [tool.pytest.ini_options]
 filterwarnings = ["error", "ignore::UserWarning"]
 testpaths = ["tests"]
 addopts = "--verbose -rf --cov rasterstats --cov-report html"
-
-[tool.setuptools.dynamic]
-version = { attr = "rasterstats._version.__version__" }
-
-[tool.hatch.version]
-path = "src/rasterstats/_version.py"
 
 [tool.ruff.lint]
 select = [

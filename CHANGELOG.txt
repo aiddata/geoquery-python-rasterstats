@@ -1,3 +1,14 @@
+0.22.0
+- Fix point queries with NaN nodata on numpy arrays #319
+- Return zero `nodata`/`nan` counts when a zone selects no pixels #322
+- Use the supported Affine operator for raster coordinates (`@` on Affine 3, `*` on Affine 2) #323
+- Don't use shapely transform API, instead slices to get 2D geometry. #325
+- Drop Python 3.9-3.11, support 3.12-3.15 #325
+- Don't install fiona on 3.14+ #315
+- Move docs, test, and dev extras to PEP 735 dependency-groups #316
+- Improve license metadata (PEP 639) #326
+- Fix typos #327
+
 0.21.0
 - Replace fiona with pyogrio as the default vector io engine #314
     - Binary wheel support for python 3.14
@@ -129,7 +140,7 @@
 0.6
 - Added a `percentile_q` statistic to calculate the qth percentile for each feature.
 - Removed undocumented rasterstats script (may be replaced with more robust CLI tool by 1.0)
-- Optional support for outputing "mini-rasters": the clipped, masked numpy array for each feature. (thanks to @ozak again!)
+- Optional support for outputting "mini-rasters": the clipped, masked numpy array for each feature. (thanks to @ozak again!)
 - Support for dynamically adding third-party stats functions - which take a masked array and return a scalar value. (thanks to @ozak)
 - Additional examples and ipython notebooks in docs
 
@@ -147,7 +158,7 @@
 - Add optional "all_touched" rasterization strategy whereby all pixels that touch a geometry are considered (thanks @ozak)
 
 0.3.4
-- Gaurd against touching (but not overlapping) polygons. Fixes #27... thanks @engelmannjens
+- Guard against touching (but not overlapping) polygons. Fixes #27... thanks @engelmannjens
 
 0.3.3
 - Create in-memory layer with proper spatial reference object
